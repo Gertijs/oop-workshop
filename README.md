@@ -129,6 +129,7 @@ Responsibilities: Adds, removes, and lists media items in the library.
 
 Collaborators: Library, Media
 
-Admin
+## Admin
 Responsibilities: Does everything an Employee can do, plus views, creates, updates, and deletes users.
+
 Collaborators: Library, User
