@@ -10,23 +10,38 @@ Console application for Sønderborg's library: a digital platform to manage and 
 
 **Functional requirements** :
 
-1. The system shall manage seven media types: e-book, movie, song, video game, app, podcast and image. - Must have -
-2. The system shall store the specific information of each media type (for example author and ISBN for an e-book, or resolution and date taken for an image). - Must have -
-3. The system shall provide the actions specific to each media type: read, watch, play, listen, execute, display, complete and download. - The system shall allow users to borrow any media item. - Must have -
-4. The system shall allow only users who have borrowed an item to rate it. - Must have -
-5. The system shall support three user categories (Admin, Employee and Borrower), each with a name, age and social security number. - Must have -
-6. The system shall allow a Borrower to list items by type, select an item, preview its details and rate it. - Must have -
-7. The system shall allow an Employee to add and remove media items. - Must have -
-8. The system shall allow an Admin to do everything an Employee can, and additionally to view, create, update and delete Borrowers and Employees. - Must have -
-9. The system shall validate all user inputs and handle errors and invalid actions without crashing. - Must have -
-10. The system should save and load media and user data from external files, so the state is reconstructed on startup. - Should have -
-11. The system could require users to log in with stored credentials. - Could have -
-12. The system does not play, display or download real media files (actions are simulated by console messages). - Will not have -
+| 1 | The system shall manage seven media types: e-book, movie, song, video game, app, podcast and image. | Must have |
+| 2 | The system shall store the specific information of each media type (for example author and ISBN for an e-book, or resolution and date taken for an image). | Must have |
+| 3 | The system shall provide the actions specific to each media type: read, watch, play, listen, execute, display, complete and download. - The system shall allow users to borrow any media item. | Must have |
+| 4 | The system shall allow only users who have borrowed an item to rate it. | Must have |
+| 5 | The system shall support three user categories (Admin, Employee and Borrower), each with a name, age and social security number. |Must have |
+| 6 | The system shall allow a Borrower to list items by type, select an item, preview its details and rate it. | Must have |
+| 7 | The system shall allow an Employee to add and remove media items. | Must have |
+| 8 | The system shall allow an Admin to do everything an Employee can, and additionally to view, create, update and delete Borrowers and Employees. | Must have |
+| 9 | The system shall validate all user inputs and handle errors and invalid actions without crashing. | Must have |
+| 10 | The system should save and load media and user data from external files, so the state is reconstructed on startup. | Should have |
+| 11 | The system could require users to log in with stored credentials. | Could have |
+| 12 | The system does not play, display or download real media files (actions are simulated by console messages). | Will not have |
 
 **Non-Functional Requirements** :
 
-1. The system shall be developed in C#. - Must have -
-2. The system shall operate in a console environment. - Must have -
-3. The system shall follow a three-layer architecture: Presentation, Domain and Persistence. - Must have -
-4. The system shall be extensible: new media types or user roles can be added without changing existing functionality. - Must have -
-5. The system should be covered by unit tests for its key classes. - Should have -
+| 1 | The system shall be developed in C#. | Must have |
+| 2 | The system shall operate in a console environment. | Must have |
+| 3 | The system shall follow a three-layer architecture: Presentation, Domain and Persistence. | Must have |
+| 4 | The system shall be extensible: new media types or user roles can be added without changing existing functionality. | Must have |
+| 5 | The system should be covered by unit tests for its key classes. | Should have |
+
+# Noun and Verb analysis
+
+The main class is **ConsoleUI**, started from `Program.cs`. It asks the user for their role, shows the menu of that role, forwards the chosen actions to the rest of the program and handles propagated errors. Together with **InputValidator** it forms the Presentation layer.
+
+**Library** is the central class of the Domain layer. It stores all media items and all users, and it is the only way for the UI to add, remove, list and update them. This is the noun that appears in the system description and the verbs *add*, *remove*, *list*, *create*, *update* and *delete* belong to it.
+
+**Media** is an abstract class, because all seven media types share the same core: an id, a title, a list of borrowers and a list of ratings. The seven concrete classes **EBook**, **Movie**, **Song**, **VideoGame**, **App**, **Podcast** and **Image** extend it and add only their own attributes.
+
+The verbs *read*, *watch*, *play*, *listen*, *execute*, *display*, *complete*, *download* and *rate* describe abilities, not kinds of objects. They are therefore modelled as the interfaces **IReadable**, **IWatchable**, **IPlayable**, **IExecutable**, **IDisplayable**, **ICompletable**, **IDownloadable** and **IRatable**. A media class implements exactly the interfaces that fit it (a video game is playable, downloadable and completable), and a new ability can be added without changing existing media classes.
+
+**User** is an abstract class holding the name, age and social security number shared by all roles. **Borrower** and **Employee** extend it, and **Admin** extends **Employee**, because an Admin has all the rights of an Employee and adds the management of users.
+
+**Rating** is a small class that stores a score and the Borrower who gave it. It is created only when the Borrower has borrowed the item.
+
