@@ -47,3 +47,72 @@ The verbs *read*, *watch*, *play*, *listen*, *execute*, *display*, *complete*, *
 
 **Rating** is a small class that stores a score and the Borrower who gave it. It is created only when the Borrower has borrowed the item.
 
+# CRC Cards
+
+ConsoleUI
+Responsibilities: Top-level console class. Asks for the user's role, shows the menu for that role, calls Library and media actions, prints results, and handles errors.
+Collaborators: Library, InputValidator, User, Media
+
+InputValidator
+Responsibilities: Reads input from the console and validates numbers in a range, non-empty text, and menu choices.
+Collaborators: ConsoleUI
+
+Library
+Responsibilities: Stores all media items and users. Adds, removes, updates, lists, filters, and sorts them.
+Collaborators: Media, User
+
+Media (abstract)
+Responsibilities: Holds id, title, genre label, and optional duration. Tracks borrowers, stores ratings, calculates average rating, formats details, and implements IRatable.
+Collaborators: Rating, Borrower, IRatable
+
+EBook
+Responsibilities: Stores author, language, pages, year, and ISBN. Can be read and downloaded.
+Collaborators: Media, IReadable, IDownloadable
+
+Movie
+Responsibilities: Stores director, genres, release year, language, and duration. Can be watched and downloaded.
+Collaborators: Media, IWatchable, IDownloadable
+
+Song
+Responsibilities: Stores composer, singer, genre, file type, duration, and language. Can be played and downloaded.
+Collaborators: Media, IPlayable, IDownloadable
+
+VideoGame
+Responsibilities: Stores genre, publisher, release year, and platforms. Can be played, downloaded, and completed.
+Collaborators: Media, IPlayable, IDownloadable, ICompletable
+
+App
+Responsibilities: Stores version, publisher, platforms, and file size. Can be executed and downloaded.
+Collaborators: Media, IExecutable, IDownloadable
+
+Podcast
+Responsibilities: Stores release year, hosts, guests, episode number, and language. Can be played, downloaded, and completed.
+Collaborators: Media, IPlayable, IDownloadable, ICompletable
+
+Image
+Responsibilities: Stores resolution, file format, file size, and date taken. Can be displayed and downloaded.
+Collaborators: Media, IDisplayable, IDownloadable
+
+Capability interfaces (IRatable, IDownloadable, IReadable, IWatchable, IPlayable, IExecutable, IDisplayable, ICompletable)
+Responsibilities: Define specific capabilities so the UI can check and run matching actions on media items.
+Collaborators: Media, Media subclasses, ConsoleUI
+
+Rating
+Responsibilities: Stores a score (1 to 5) and the Borrower who gave it.
+Collaborators: Borrower, Media
+
+User (abstract)
+Responsibilities: Holds name, age, and social security number common to all user roles.
+Collaborators: None
+
+Borrower
+Responsibilities: Browses and sorts media, previews details, borrows items, rates borrowed items, and uses/completes/downloads media.
+Collaborators: Library, Media, Rating
+
+Employee
+Responsibilities: Adds, removes, and lists media items in the library.
+Collaborators: Library, Media
+
+Admin
+Responsibilities: Does everything an Employee can do, plus views, creates, updates, and deletes users.
+Collaborators: Library, User
