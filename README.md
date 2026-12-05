@@ -9,7 +9,7 @@ Console application for Sønderborg's library: a digital platform to manage and 
 # Functional and Non-Functional requirements
 
 **Functional requirements** :
-
+| ID | Requirement | Priority |
 | :---- | :---- | :---- |
 | 1 | The system shall manage seven media types: e-book, movie, song, video game, app, podcast and image. | Must have |
 | 2 | The system shall store the specific information of each media type (for example author and ISBN for an e-book, or resolution and date taken for an image). | Must have |
