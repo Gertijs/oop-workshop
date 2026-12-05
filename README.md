@@ -25,7 +25,8 @@ Console application for Sønderborg's library: a digital platform to manage and 
 | 12 | The system does not play, display or download real media files (actions are simulated by console messages). | Will not have |
 
 **Non-Functional Requirements** :
-
+| ID | Requirement | Priority |
+| :---- | :---- | :---- |
 | 1 | The system shall be developed in C#. | Must have |
 | 2 | The system shall operate in a console environment. | Must have |
 | 3 | The system shall follow a three-layer architecture: Presentation, Domain and Persistence. | Must have |
