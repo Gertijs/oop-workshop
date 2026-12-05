@@ -133,3 +133,234 @@ The verbs *read*, *watch*, *play*, *listen*, *execute*, *display*, *complete*, *
 | :---: | ----- |
 | Responsibilities | Collaborators |
 | Does everything an Employee can do, plus views, creates, updates, and deletes users. | Library, User  |
+
+#UML Class Diagram
+````mermaid
+classDiagram
+    direction TB
+
+    class Program {
+        +Main()
+    }
+
+    class Library {
+        -List<Media> _media
+        -List<User> _users
+        +GetAllMedia() List<Media>
+        +GetAllUsers() List<User>
+        +GetMediaById(int id) Media
+        +AddMedia(Media item) void
+        +RemoveMedia(int id) void
+        +AddUser(User user) void
+        +RemoveUser(string ssn) void
+    }
+
+    class Rating {
+        +int Score
+        +Borrower Author
+        +Rating(int score, Borrower author)
+    }
+
+    class User {
+        <<abstract>>
+        +string Name
+        +int Age
+        +string SocialSecurityNumber
+        +string RoleName*
+        #User(string name, int age, string socialSecurityNumber)
+        +GetSummary() string
+    }
+
+    class Borrower {
+        +string RoleName
+        +Borrower(string name, int age, string socialSecurityNumber)
+    }
+
+    class Employee {
+        +string RoleName
+        +Employee(string name, int age, string socialSecurityNumber)
+    }
+
+    class Admin {
+        +string RoleName
+        +Admin(string name, int age, string socialSecurityNumber)
+    }
+
+    class Media {
+        <<abstract>>
+        -List<Borrower> _borrowedBy
+        -List<Rating> _ratings
+        +int Id
+        +string Title
+        #Media(int id, string title)
+        +Borrow(Borrower borrower) void
+        +Rate(Borrower borrower, int score) void
+        +GetAverageRating() double
+        +GetDetails() string
+    }
+
+    class Movie {
+        +string Director
+        +List<string> Genres
+        +int ReleaseYear
+        +string Language
+        +int Duration
+        +Watch() string
+        +Download() string
+        +GetDetails() string
+    }
+
+    class Podcast {
+        +int ReleaseYear
+        +List<string> Hosts
+        +List<string> Guests
+        +int EpisodeNumber
+        +string Language
+        +Play() string
+        +Download() string
+        +Complete() string
+        +GetDetails() string
+    }
+
+    class Song {
+        +string Composer
+        +string Singer
+        +string Genre
+        +string FileType
+        +int Duration
+        +string Language
+        +Play() string
+        +Download() string
+        +GetDetails() string
+    }
+
+    class VideoGame {
+        +string Genre
+        +string Publisher
+        +int ReleaseYear
+        +List<string> Platforms
+        +Play() string
+        +Download() string
+        +Complete() string
+        +GetDetails() string
+    }
+
+    class App {
+        +string Version
+        +string Publisher
+        +List<string> Platforms
+        +double FileSize
+        +Execute() string
+        +Download() string
+        +GetDetails() string
+    }
+
+    class EBook {
+        +string Author
+        +string Language
+        +int Pages
+        +int Year
+        +string Isbn
+        +Read() string
+        +Download() string
+        +GetDetails() string
+    }
+
+    class Image {
+        +string Resolution
+        +string FileFormat
+        +double FileSize
+        +DateTime DateTaken
+        +Display() string
+        +Download() string
+        +GetDetails() string
+    }
+
+    class ConsoleUI {
+        +Run() void
+    }
+
+    class InputValidator {
+    }
+
+    class IRatable {
+        <<interface>>
+        +Rate(Borrower borrower, int score) void
+    }
+
+    class IWatchable {
+        <<interface>>
+        +Watch() string
+    }
+
+    class IDownloadable {
+        <<interface>>
+        +Download() string
+    }
+
+    class IPlayable {
+        <<interface>>
+        +Play() string
+    }
+
+    class ICompletable {
+        <<interface>>
+        +Complete() string
+    }
+
+    class IExecutable {
+        <<interface>>
+        +Execute() string
+    }
+
+    class IReadable {
+        <<interface>>
+        +Read() string
+    }
+
+    class IDisplayable {
+        <<interface>>
+        +Display() string
+    }
+
+    User <|-- Borrower
+    User <|-- Employee
+    Employee <|-- Admin
+
+    Media <|-- Movie
+    Media <|-- Podcast
+    Media <|-- Song
+    Media <|-- VideoGame
+    Media <|-- App
+    Media <|-- EBook
+    Media <|-- Image
+
+    Media ..|> IRatable
+    Movie ..|> IWatchable
+    Movie ..|> IDownloadable
+    Podcast ..|> IPlayable
+    Podcast ..|> IDownloadable
+    Podcast ..|> ICompletable
+    Song ..|> IPlayable
+    Song ..|> IDownloadable
+    VideoGame ..|> IPlayable
+    VideoGame ..|> IDownloadable
+    VideoGame ..|> ICompletable
+    App ..|> IExecutable
+    App ..|> IDownloadable
+    EBook ..|> IReadable
+    EBook ..|> IDownloadable
+    Image ..|> IDisplayable
+    Image ..|> IDownloadable
+
+    Program --> Library
+    Program --> InputValidator
+    Program --> ConsoleUI
+    ConsoleUI --> Library
+    ConsoleUI --> InputValidator
+    Library --> Media
+    Library --> User
+    Media --> Rating
+    Media --> Borrower
+    Rating --> Borrower
+````
